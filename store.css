@@ -1,0 +1,96 @@
+:root{
+  --bg:#f4f8ff; --card:#fff; --muted:#6b7280; --text:#0b243b;
+  --primary:#1976d2; --accent:#6c9eff; --glass:rgba(255,255,255,0.6);
+  --radius:14px; --shadow:0 12px 30px rgba(15,23,42,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"Poppins",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.store-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;position:sticky;top:0;z-index:20}
+.store-left{display:flex;align-items:center;gap:12px}
+.logo-mark{background:white;color:var(--primary);padding:8px 10px;border-radius:8px;font-weight:700}
+.brand-title{font-weight:700;font-size:18px}
+.brand-sub{font-size:12px;opacity:0.9}
+.store-center{display:flex;gap:10px;flex:1;align-items:center;justify-content:center;padding:0 12px}
+.store-center input, .store-center select{padding:10px;border-radius:10px;border:0;min-width:160px}
+.store-right{display:flex;align-items:center;gap:10px;min-width:240px;justify-content:flex-end}
+.header-desc{font-size:13px;opacity:0.95;margin-right:8px}
+
+/* buttons */
+button{cursor:pointer;border-radius:10px;border:0;padding:8px 12px;background:white;color:var(--primary);font-weight:600}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.12);color:white;padding:8px 10px;border-radius:10px}
+.btn.primary{background:linear-gradient(90deg,var(--primary),var(--accent));color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+/* main grid */
+.main{padding:18px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(15,23,42,0.09)}
+.media{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#fff,#f6fbff)}
+.media img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .45s}
+.card:hover .media img{transform:scale(1.05)}
+.title{font-weight:600;font-size:0.98rem}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:0.9rem}
+.price{font-weight:800;color:var(--primary);font-size:1.05rem}
+.quick-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;justify-content:center;align-items:center;background:rgba(2,6,23,0.55);z-index:60;padding:20px}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:980px;box-shadow:0 30px 80px rgba(2,6,23,0.5)}
+.modal-inner{display:flex;gap:18px;align-items:flex-start}
+.modal-left{flex:1;display:flex;align-items:center;justify-content:center}
+.modal-left img{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px}
+.modal-right{flex:1}
+.modal-close{position:absolute;right:28px;top:22px;background:transparent;border:0;font-size:22px;cursor:pointer}
+.tag{display:inline-block;background:rgba(0,0,0,0.06);padding:6px 8px;border-radius:8px;margin-right:8px}
+.desc{color:var(--muted);margin:12px 0}
+
+/* qty */
+.qty-row{display:flex;gap:10px;align-items:center;margin:12px 0}
+.qty-btn{width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;font-size:18px;cursor:pointer}
+.qty-val{min-width:36px;text-align:center;font-weight:700;font-size:1.05rem}
+
+/* footer */
+.site-footer{background:linear-gradient(90deg,var(--primary),var(--accent));color:white;padding:22px;border-radius:14px 14px 0 0;margin-top:26px}
+.footer-inner{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.footer-brand{display:flex;gap:12px;align-items:center}
+.footer-links{display:flex;gap:30px}
+.footer-links div p{opacity:0.95;margin-top:8px}
+.social-icons{display:flex;gap:8px}
+
+/* cart count */
+.cart-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:white;border:0;font-weight:700}
+.cart-count{background:#ff4757;color:white;padding:4px 8px;border-radius:999px;font-size:12px;margin-left:6px;display:inline-block}
+
+/* chat FAB & widget */
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:80}
+.chat-fab .pulse{position:absolute;inset:-6px;border-radius:999px;background:linear-gradient(90deg,#6c9eff,#1976d2);opacity:0.18;animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(0.9)}50%{transform:scale(1.15)}100%{transform:scale(0.9)}}
+.chat-fab button{width:56px;height:56px;border-radius:999px;background:linear-gradient(90deg,#1976d2,#6c9eff);border:none;color:white;font-size:20px;cursor:pointer;box-shadow:0 10px 30px rgba(25,118,210,0.25)}
+
+.chat-widget{position:fixed;right:22px;bottom:92px;width:320px;background:var(--card);border-radius:12px;box-shadow:0 20px 50px rgba(2,6,23,0.25);overflow:hidden;display:none;flex-direction:column;z-index:90}
+.chat-header{background:linear-gradient(90deg,#1976d2,#6c9eff);color:white;padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+.chat-body{padding:12px;height:200px;overflow:auto;background:linear-gradient(180deg,#f7fbff,#fff)}
+.chat-msg{padding:8px 12px;border-radius:12px;margin-bottom:8px;max-width:85%}
+.chat-msg.owner{background:#1976d2;color:white}
+.chat-msg.user{background:#e6f0ff}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(0,0,0,0.06);align-items:center}
+.chat-input input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+
+/* responsiveness */
+@media (max-width:1000px){
+  .store-center{flex-direction:column;gap:8px}
+  .header-desc{display:none}
+  .modal-inner{flex-direction:column}
+  .modal-left img{max-height:300px}
+  .footer-inner{flex-direction:column;gap:12px}
+}
+@media (max-width:620px){
+  .modal-panel{padding:14px}
+  .modal-left img{max-height:230px}
+  .chat-widget{width:92%;right:4%;bottom:92px}
+  .store-right .header-desc{display:none}
+}

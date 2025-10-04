@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BlueMart — Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="store.css">
+  <script defer src="store.js"></script>
+</head>
+<body>
+  <header class="store-header">
+    <div class="store-left">
+      <div class="logo-mark">BM</div>
+      <div class="brand">
+        <div class="brand-title">BlueMart</div>
+        <div class="brand-sub">Your Style, Our Passion</div>
+      </div>
+    </div>
+
+    <div class="store-center">
+      <input id="searchInput" type="search" placeholder="Search products, brands, categories..." />
+      <select id="categoryFilter" aria-label="Category filter"><option value="all">All categories</option></select>
+      <select id="brandFilter" aria-label="Brand filter"><option value="all">All brands</option></select>
+    </div>
+
+    <div class="store-right">
+      <div class="header-desc">Fast shipping • Secure payment</div>
+      <button id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <a href="cart.html" class="cart-btn" title="View cart" aria-label="View cart">
+        🛒 <span id="cartCount" class="cart-count">0</span>
+      </a>
+      <button id="logoutBtn" class="btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-mark small">BM</div>
+        <div>
+          <div class="brand-title small">BlueMart</div>
+          <div class="brand-sub small">Curated picks for modern life</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div><strong>Company</strong><p>About • Careers • Blog</p></div>
+        <div><strong>Support</strong><p>Contact • Returns • FAQ</p></div>
+        <div><strong>Legal</strong><p>Terms • Privacy</p></div>
+      </div>
+
+      <div class="footer-socials">
+        <p><strong>Follow</strong></p>
+        <div class="social-icons">🔵 🔷 📘</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 BlueMart • Built by you</div>
+  </footer>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" tabindex="-1">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div class="modal-inner">
+        <div class="modal-left">
+          <img id="modalImage" src="" alt="Product image" />
+        </div>
+        <div class="modal-right">
+          <h2 id="modalTitle"></h2>
+          <div class="meta">
+            <span id="modalBrand" class="tag"></span>
+            <span id="modalCategory" class="tag"></span>
+          </div>
+          <p id="modalDesc" class="desc"></p>
+          <div class="price-row">
+            <div id="modalPrice" class="price"></div>
+            <div class="stock" id="modalStock"></div>
+          </div>
+
+          <div class="qty-row">
+            <button id="qtyDec" class="qty-btn">−</button>
+            <div id="qtyVal" class="qty-val">1</div>
+            <button id="qtyInc" class="qty-btn">+</button>
+          </div>
+
+          <div class="modal-actions">
+            <button id="addToCartBtn" class="btn primary">Add to Cart</button>
+            <button id="chatOwnerBtn" class="btn ghost">Chat Owner</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button & Widget -->
+  <div class="chat-fab" id="chatFab" aria-hidden="false" title="Chat with owner">
+    <div class="pulse"></div>
+    <button id="openChat" aria-label="Open chat">💬</button>
+  </div>
+
+  <div class="chat-widget" id="chatWidget" aria-hidden="true">
+    <div class="chat-header">
+      <div>Chat with BlueMart</div>
+      <button id="closeChat" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg owner">Hello! How can I help you today?</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Type your message..." />
+      <button id="startChat" class="btn primary">Start Chat</button>
+    </div>
+    <small class="chat-note">Click "Start Chat" to open WhatsApp (replace owner number in code).</small>
+  </div>
+
+  <script>
+    // place-holder: user should set this to their WhatsApp number (country code + number, no +).
+    // Example for Pakistan number: '923001234567' (replace with actual number).
+    window.OWNER_WHATSAPP = '92300XXXXXXX';
+  </script>
+</body>
+</html>
